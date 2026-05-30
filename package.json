@@ -1,0 +1,22 @@
+{
+  "name": "english-innovation-lab-2026",
+  "version": "1.0.0",
+  "description": "English Innovation Lab 2026 - Estrategia Web AIP",
+  "main": "index.html",
+  "scripts": {
+    "dev": "npx http-server -p 3000",
+    "start": "npx http-server -p 3000"
+  },
+  "keywords": [
+    "education",
+    "english",
+    "google-workspace",
+    "offline-first",
+    "aip"
+  ],
+  "author": "Antigravity",
+  "license": "MIT",
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  }
+}

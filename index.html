@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>English Innovation Lab 2026 - Estrategia Web AIP</title>
+  <link rel="stylesheet" href="styles.css">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body data-theme="light">
+
+  <div class="app-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="brand-section">
+        <div class="brand-logo">
+          <i class="fa-solid fa-laptop-code"></i>
+        </div>
+        <div class="brand-title">
+          <h2>Innovation Lab</h2>
+          <span>Estrategia AIP 2026</span>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <li class="nav-item active" data-tab="dashboard">
+          <button><i class="fa-solid fa-chart-line"></i> Dashboard</button>
+        </li>
+        <li class="nav-item" data-tab="listening">
+          <button><i class="fa-solid fa-headphones"></i> Listening Lab</button>
+        </li>
+        <li class="nav-item" data-tab="speaking">
+          <button><i class="fa-solid fa-microphone"></i> Speaking Lab</button>
+        </li>
+        <li class="nav-item" data-tab="reading">
+          <button><i class="fa-solid fa-book-open"></i> Reading Hub</button>
+        </li>
+        <li class="nav-item" data-tab="writing">
+          <button><i class="fa-solid fa-pen-nib"></i> Writing Workshop</button>
+        </li>
+        <li class="nav-item" data-tab="teacher">
+          <button><i class="fa-solid fa-chalkboard-user"></i> Panel Docente</button>
+        </li>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="school-badge">
+          <p id="badge-school-name">IE. Santo Toribio</p>
+          <span id="badge-student-meta">Arequipa, AIP Aula 3</span>
+        </div>
+        
+        <button class="theme-toggle-btn" id="theme-toggle">
+          <i class="fa-solid fa-moon"></i> <span>Modo Oscuro</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Viewport -->
+    <main class="main-viewport">
+      
+      <!-- Top Navigation & Sync Header -->
+      <header class="top-header">
+        
+        <!-- Metadata Registration Fields (Auto Saved) -->
+        <div class="user-profile-section">
+          <form class="metadata-inputs" id="student-meta-form" onsubmit="event.preventDefault();">
+            <div class="meta-input-group">
+              <label for="student-name">Estudiante</label>
+              <input type="text" id="student-name" class="meta-input" placeholder="Nombre completo" value="Juan Pérez">
+            </div>
+            <div class="meta-input-group">
+              <label for="school-name">Institución</label>
+              <input type="text" id="school-name" class="meta-input" placeholder="Nombre de IE" value="IE. Independencia">
+            </div>
+            <div class="meta-input-group" style="width: 100px;">
+              <label for="grade-section">Grado/Sec</label>
+              <input type="text" id="grade-section" class="meta-input" placeholder="5° B" value="5° A" style="width: 90px;">
+            </div>
+          </form>
+        </div>
+
+        <!-- Connection & Synchronization Panel -->
+        <div class="sync-panel">
+          <div class="network-toggle-container">
+            <i class="fa-solid fa-wifi" id="network-icon" style="color: var(--success)"></i>
+            <span class="network-label">Conexión</span>
+            <label class="switch-container">
+              <input type="checkbox" id="network-toggle" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+          
+          <div class="sync-badge online" id="sync-status-badge">
+            <i class="fa-solid fa-circle-check"></i> <span>En Línea</span>
+          </div>
+
+          <div class="sync-queue-indicator" id="sync-queue-badge">
+            <i class="fa-solid fa-box-archive"></i> <span id="queue-count">0</span> pendientes
+          </div>
+
+          <button class="sync-now-btn" id="sync-now-btn">
+            <i class="fa-solid fa-arrows-rotate"></i> Sincronizar
+          </button>
+        </div>
+
+      </header>
+
+      <!-- Central Content Container -->
+      <div class="content-window">
+
+        <!-- ================= DASHBOARD TAB ================= -->
+        <section class="tab-content active" id="tab-dashboard">
+          
+          <div class="welcome-card">
+            <div class="welcome-info">
+              <h1>English Innovation Lab 2026</h1>
+              <p>Prototipo pedagógico interactivo para el Aula de Innovación Pedagógica (AIP). Practica las 4 habilidades del inglés de forma integrada, con tecnología offline-first diseñada para superar la conectividad inestable en Arequipa.</p>
+            </div>
+            <div class="welcome-art">
+              <i class="fa-solid fa-mountain-sun"></i>
+            </div>
+          </div>
+
+          <div class="section-header">
+            <h2>Mi Progreso de Aprendizaje</h2>
+            <p>Estado de las tareas y sincronización de las 4 habilidades básicas del idioma.</p>
+          </div>
+
+          <!-- Progress Overview Grid -->
+          <div class="skills-grid">
+            
+            <!-- Listening Card -->
+            <div class="skill-card listening-card" data-target-tab="listening">
+              <div class="skill-header">
+                <div class="skill-icon-wrap">
+                  <i class="fa-solid fa-headphones"></i>
+                </div>
+                <span class="skill-status-tag status-pending" id="status-listening">Pendiente</span>
+              </div>
+              <h3>Listening Lab</h3>
+              <p>Escucha relatos culturales locales y responde cuestionarios interactivos guardados localmente.</p>
+              <div class="skill-progress-bar">
+                <div class="skill-progress-fill" id="progress-listening" style="width: 0%;"></div>
+              </div>
+              <div class="skill-meta-footer" id="score-listening">Respuestas en caché: 0/3</div>
+            </div>
+
+            <!-- Speaking Card -->
+            <div class="skill-card speaking-card" data-target-tab="speaking">
+              <div class="skill-header">
+                <div class="skill-icon-wrap">
+                  <i class="fa-solid fa-microphone"></i>
+                </div>
+                <span class="skill-status-tag status-pending" id="status-speaking">Pendiente</span>
+              </div>
+              <h3>Speaking Lab</h3>
+              <p>Simulador de grabación oral por imitación ("Shadowing") con análisis y autoevaluación.</p>
+              <div class="skill-progress-bar">
+                <div class="skill-progress-fill" id="progress-speaking" style="width: 0%;"></div>
+              </div>
+              <div class="skill-meta-footer" id="score-speaking">Audio guardado: No</div>
+            </div>
+
+            <!-- Reading Card -->
+            <div class="skill-card reading-card" data-target-tab="reading">
+              <div class="skill-header">
+                <div class="skill-icon-wrap">
+                  <i class="fa-solid fa-book-open"></i>
+                </div>
+                <span class="skill-status-tag status-pending" id="status-reading">Pendiente</span>
+              </div>
+              <h3>Reading Hub</h3>
+              <p>Lectura analítica interactiva con resaltado de vocabulario técnico e ideas principales.</p>
+              <div class="skill-progress-bar">
+                <div class="skill-progress-fill" id="progress-reading" style="width: 0%;"></div>
+              </div>
+              <div class="skill-meta-footer" id="score-reading">Notas guardadas: 0</div>
+            </div>
+
+            <!-- Writing Card -->
+            <div class="skill-card writing-card" data-target-tab="writing">
+              <div class="skill-header">
+                <div class="skill-icon-wrap">
+                  <i class="fa-solid fa-pen-nib"></i>
+                </div>
+                <span class="skill-status-tag status-pending" id="status-writing">Pendiente</span>
+              </div>
+              <h3>Writing Workshop</h3>
+              <p>Redacción estructurada con plantillas autoguardadas exportables para Google Docs Offline.</p>
+              <div class="skill-progress-bar">
+                <div class="skill-progress-fill" id="progress-writing" style="width: 0%;"></div>
+              </div>
+              <div class="skill-meta-footer" id="score-writing">Último autoguardado: Nunca</div>
+            </div>
+
+          </div>
+
+          <!-- Offline Google Workspace Strategy Info -->
+          <div class="strategy-card">
+            <h2><i class="fa-solid fa-circle-nodes"></i> Estrategia Offline con Google Workspace</h2>
+            <p>Para mitigar la inestabilidad de red en Arequipa, este laboratorio propone usar los documentos en modo sin conexión de Google. Los estudiantes trabajan localmente en esta web y en las plantillas pre-instaladas del Drive escolar, sincronizando los resultados mediante dos vías:</p>
+            
+            <div class="strategy-steps">
+              <div class="step-card">
+                <div class="step-num">1</div>
+                <h4>Auto-Respaldo Local</h4>
+                <p>Las respuestas se guardan en el navegador (localStorage) inmediatamente, evitando la pérdida de datos.</p>
+              </div>
+              <div class="step-card">
+                <div class="step-num">2</div>
+                <h4>Plantillas Offline</h4>
+                <p>Uso de archivos offline de Documentos y Presentaciones de Google enlazados desde el laboratorio.</p>
+              </div>
+              <div class="step-card">
+                <div class="step-num">3</div>
+                <h4>Sincronización por Cola</h4>
+                <p>Cuando la conexión retorna, el botón "Sincronizar" sube automáticamente las colas a un archivo centralizado.</p>
+              </div>
+              <div class="step-card">
+                <div class="step-num">4</div>
+                <h4>Respaldo USB / Red local</h4>
+                <p>El panel docente permite extraer los avances consolidados del aula mediante red local o memoria USB.</p>
+              </div>
+            </div>
+          </div>
+
+        </section>
+
+
+        <!-- ================= LISTENING LAB TAB ================= -->
+        <section class="tab-content" id="tab-listening">
+          <div class="section-header">
+            <h2>Listening Lab</h2>
+            <p>Habilidad Auditiva: Escucha la historia y haz clic en las palabras subrayadas para ver su significado.</p>
+          </div>
+
+          <div class="module-layout">
+            
+            <!-- Left Pane: Audio & Transcription -->
+            <div class="main-module-pane">
+              
+              <!-- Audio Player Mockup -->
+              <div class="audio-player-mock">
+                <button class="play-btn" id="listening-play-btn"><i class="fa-solid fa-play"></i></button>
+                <div class="audio-progress-container">
+                  <div class="audio-time-row">
+                    <span id="audio-current-time">0:00</span>
+                    <span id="audio-duration">1:12</span>
+                  </div>
+                  <div class="audio-bar" id="audio-progress-bar">
+                    <div class="audio-bar-fill" id="audio-progress-fill"></div>
+                  </div>
+                </div>
+                <div class="audio-volume" style="font-size: 0.9rem; color: var(--text-secondary);">
+                  <i class="fa-solid fa-volume-high"></i>
+                </div>
+              </div>
+
+              <!-- Interactive Transcription -->
+              <h3>Transcripción Interactiva (The Colca Canyon Valley)</h3>
+              <div class="text-passage-box">
+                <p>
+                  Today, we will learn about the <span class="vocab-word" data-word="canyon" data-ipa="/ˈkænjən/" data-meaning="Cañón profundo cavado por un río." data-example="The Colca Canyon is one of the deepest in the world.">Colca Canyon</span>, located in Arequipa. 
+                  It is a breathtaking <span class="vocab-word" data-word="valley" data-ipa="/ˈvæli/" data-meaning="Valle plano rodeado de colinas o montañas." data-example="Agriculture flourishes in the fertile valley.">valley</span> with traditional agricultural terraces built by the Incas and Collaguas. 
+                  If you look closely at the skies, you can observe the majestic Andean <span class="vocab-word" data-word="condor" data-ipa="/ˈkɒndɔːr/" data-meaning="Cóndor de los Andes, ave rapaz gigante." data-example="The condor flies high above the cliffs.">condor</span> gliding gracefully through the thermal winds. 
+                  Tourists visit this magical place to hike, photograph landscapes, and witness the ancient traditions of local communities who still <span class="vocab-word" data-word="preserve" data-ipa="/pria-zəːv/" data-meaning="Preservar, mantener algo en su estado original." data-example="They preserve their culture through textiles and music.">preserve</span> their ancestral folklore and colorful traditional garments.
+                </p>
+              </div>
+
+            </div>
+
+            <!-- Right Pane: Local Quiz & Submit -->
+            <div class="sidebar-module-pane">
+              
+              <div class="main-module-pane" style="padding: 24px;">
+                <h3>Comprensión Auditiva</h3>
+                <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px;">Cuestionario autoevaluado. Las respuestas se guardarán localmente si estás offline.</p>
+                
+                <div class="quiz-container" id="listening-quiz-box">
+                  
+                  <div class="quiz-card">
+                    <p class="question-text">1. Where is the Colca Canyon located?</p>
+                    <div class="options-list" data-question="1">
+                      <div class="option-item" data-value="A"><div class="option-letter">A</div> Lima</div>
+                      <div class="option-item" data-value="B"><div class="option-letter">B</div> Cusco</div>
+                      <div class="option-item" data-value="C"><div class="option-letter">C</div> Arequipa</div>
+                    </div>
+                  </div>
+
+                  <div class="quiz-card">
+                    <p class="question-text">2. What bird can you observe flying in the skies of the canyon?</p>
+                    <div class="options-list" data-question="2">
+                      <div class="option-item" data-value="A"><div class="option-letter">A</div> Eagle</div>
+                      <div class="option-item" data-value="B"><div class="option-letter">B</div> Condor</div>
+                      <div class="option-item" data-value="C"><div class="option-letter">C</div> Falcon</div>
+                    </div>
+                  </div>
+
+                  <div class="quiz-card">
+                    <p class="question-text">3. Who built the agricultural terraces in the Colca Valley?</p>
+                    <div class="options-list" data-question="3">
+                      <div class="option-item" data-value="A"><div class="option-letter">A</div> Incas and Collaguas</div>
+                      <div class="option-item" data-value="B"><div class="option-letter">B</div> Spanish conquerors</div>
+                      <div class="option-item" data-value="C"><div class="option-letter">C</div> Modern farmers</div>
+                    </div>
+                  </div>
+
+                  <div class="quiz-actions">
+                    <button class="btn-primary" id="listening-submit-btn">Evaluar y Guardar</button>
+                  </div>
+
+                  <!-- Results overlay -->
+                  <div class="quiz-result-overlay" id="listening-quiz-result" style="display: none;">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <div>
+                      <p>¡Respuestas Evaluadas!</p>
+                      <span id="listening-score-text">Puntuación: 3/3 aciertos</span>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+        </section>
+
+
+        <!-- ================= SPEAKING LAB TAB ================= -->
+        <section class="tab-content" id="tab-speaking">
+          <div class="section-header">
+            <h2>Speaking Lab</h2>
+            <p>Habilidad Oral: Lee la frase en voz alta e imita la pronunciación nativa (Técnica de Shadowing).</p>
+          </div>
+
+          <div class="module-layout">
+            
+            <!-- Left Pane: Audio Simulation Wave & Mic -->
+            <div class="main-module-pane">
+              
+              <div class="shadowing-container" style="display: flex; flex-direction: column; align-items: center; gap: 16px;">
+                <p class="shadowing-phonetics">[ˈsɪ.lɑːr ɪz ə waɪt vɒlˈkæ.nɪk stoʊn]</p>
+                <p class="shadowing-text-prompt" id="speaking-text-prompt">"Sillar is a white volcanic stone used to build Arequipa's historic buildings, earning it the name 'The White City'."</p>
+                
+                <button class="btn-secondary" id="speaking-listen-model-btn">
+                  <i class="fa-solid fa-volume-high"></i> Escuchar Pronunciación Modelo
+                </button>
+              </div>
+
+              <!-- Waveform Recorder Simulation -->
+              <div class="voice-recorder-box">
+                <div class="mic-btn-container">
+                  <button class="mic-btn" id="speaking-mic-btn">
+                    <i class="fa-solid fa-microphone"></i>
+                  </button>
+                </div>
+                
+                <p id="speaking-instruction-text" style="font-weight: 600; color: var(--text-secondary);">Presiona el micrófono para empezar a grabar...</p>
+                
+                <!-- Simulated wave bars -->
+                <div class="wave-visualizer">
+                  <div class="wave-bar" style="height: 12px;"></div>
+                  <div class="wave-bar" style="height: 20px;"></div>
+                  <div class="wave-bar" style="height: 8px;"></div>
+                  <div class="wave-bar" style="height: 25px;"></div>
+                  <div class="wave-bar" style="height: 35px;"></div>
+                  <div class="wave-bar" style="height: 18px;"></div>
+                  <div class="wave-bar" style="height: 30px;"></div>
+                  <div class="wave-bar" style="height: 12px;"></div>
+                  <div class="wave-bar" style="height: 24px;"></div>
+                  <div class="wave-bar" style="height: 8px;"></div>
+                  <div class="wave-bar" style="height: 15px;"></div>
+                </div>
+
+                <div class="audio-player-mock" id="speaking-audio-player-mock" style="width: 100%; display: none;">
+                  <button class="play-btn" id="speaking-play-rec-btn" style="width:36px; height:36px; font-size:0.9rem;"><i class="fa-solid fa-play"></i></button>
+                  <span style="font-size:0.8rem; font-weight:600; color: var(--text-secondary);">Tu Grabación (Guardada localmente)</span>
+                  <span style="font-size:0.8rem; margin-left: auto; color: var(--text-muted);" id="rec-duration">0:04</span>
+                </div>
+              </div>
+
+              <!-- AI Evaluation Scores -->
+              <div class="pronunciation-score-panel" id="speaking-scores-panel" style="display: none;">
+                <h3>Resultado del Análisis de Voz</h3>
+                <div class="score-row">
+                  <span class="score-label">Precisión de Pronunciación</span>
+                  <div class="score-bar-bg"><div class="score-bar-fill" id="score-pron-fill"></div></div>
+                  <span class="score-value" id="score-pron-val">0%</span>
+                </div>
+                <div class="score-row">
+                  <span class="score-label">Fluidez Oral</span>
+                  <div class="score-bar-bg"><div class="score-bar-fill" id="score-flu-fill"></div></div>
+                  <span class="score-value" id="score-flu-val">0%</span>
+                </div>
+                <div class="score-row">
+                  <span class="score-label">Entonación & Ritmo</span>
+                  <div class="score-bar-bg"><div class="score-bar-fill" id="score-int-fill"></div></div>
+                  <span class="score-value" id="score-int-val">0%</span>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Right Pane: Offline Presentations -->
+            <div class="sidebar-module-pane">
+              
+              <div class="gworkspace-offline-card">
+                <div class="gworkspace-header gslides">
+                  <div class="gworkspace-icon"><i class="fa-solid fa-file-powerpoint"></i></div>
+                  <div>
+                    <h4>Google Slides Offline</h4>
+                    <p style="font-size:0.75rem; color: var(--text-muted);">Diapositivas de Exposición Oral</p>
+                  </div>
+                </div>
+                
+                <p style="font-size: 0.8rem; line-height: 1.5; color: var(--text-secondary);">
+                  Para tu exposición en el AIP, prepara tus diapositivas sin conexión. Haz clic para copiar la estructura sugerida de tu presentación.
+                </p>
+
+                <button class="export-outline-btn" id="speaking-export-slide-btn">
+                  <i class="fa-solid fa-copy"></i> Copiar Estructura Oral
+                </button>
+              </div>
+
+            </div>
+
+          </div>
+        </section>
+
+
+        <!-- ================= READING HUB TAB ================= -->
+        <section class="tab-content" id="tab-reading">
+          <div class="section-header">
+            <h2>Reading Hub</h2>
+            <p>Habilidad Lectora: Lee la crónica científica y usa los marcadores de color para identificar ideas principales e incógnitas.</p>
+          </div>
+
+          <div class="module-layout">
+            
+            <!-- Left Pane: Text Passage & Highlights -->
+            <div class="main-module-pane">
+              
+              <!-- Highlight Controls -->
+              <div class="highlight-btn-row">
+                <button class="highlight-select-btn active" data-color="yellow">
+                  <i class="fa-solid fa-highlighter" style="color: #eab308"></i> Idea Principal (Amarillo)
+                </button>
+                <button class="highlight-select-btn" data-color="blue">
+                  <i class="fa-solid fa-highlighter" style="color: #3b82f6"></i> Vocabulario Nuevo (Azul)
+                </button>
+                <button class="highlight-select-btn" data-color="green">
+                  <i class="fa-solid fa-highlighter" style="color: #10b981"></i> Incógnita/Duda (Verde)
+                </button>
+              </div>
+
+              <!-- Text Content with highlight selection triggers -->
+              <div class="text-passage-box" id="reading-passage" style="max-height: 450px;">
+                <p>
+                  In 1995, archaeologists discovered the frozen mummy of a young Inca girl on Mount Ampato in <span class="vocab-word" data-word="Ampato" data-ipa="/æmˈpætoʊ/" data-meaning="Un volcán inactivo cubierto de nieve en el sur de los Andes de Perú." data-example="Mount Ampato is more than 6,000 meters high.">Ampato</span>, near Arequipa. 
+                  She is known as <span class="vocab-word" data-word="Juanita" data-ipa="/hwɑːˈniːtə/" data-meaning="La Dama de Ampato, momia de una joven inca." data-example="Juanita remains remarkably preserved.">Juanita</span>, the Ice Maiden. 
+                  Her body was preserved in ice for more than five hundred years, protecting her tissues, hair, and clothing from decomposition. 
+                  Scientists have analyzed her DNA to discover secrets about the health, nutrition, and origin of the Incas. 
+                  The discovery provided critical information about the historical ritual of <span class="vocab-word" data-word="Capacocha" data-ipa="/kɑːpəˈkoʊtʃə/" data-meaning="Importante ceremonia de sacrificio humano en el Imperio Inca." data-example="Capacocha sacrifices were performed during crises.">Capacocha</span>, a religious ceremony where children were offered to the mountain gods, or Apus, to protect the empire from eruptions, droughts, or wars. 
+                  Today, Juanita lies in a temperature-controlled glass box at the Santuarios Andinos Museum in Arequipa, where scientists and travelers continue to learn about this ancient civilization.
+                </p>
+              </div>
+
+              <!-- Note Annotator -->
+              <div class="annotation-entry-box" style="display: flex; gap: 12px; align-items: center; border-top: 1px solid var(--border-color); padding-top: 20px;">
+                <input type="text" id="annotation-input" class="meta-input" placeholder="Escribe un comentario sobre el texto seleccionado..." style="flex-grow: 1;">
+                <button class="btn-primary" id="add-annotation-btn"><i class="fa-solid fa-plus"></i> Añadir Nota</button>
+              </div>
+
+            </div>
+
+            <!-- Right Pane: Annotations List & Dictionary -->
+            <div class="sidebar-module-pane">
+              
+              <!-- Notes List -->
+              <div class="annotation-panel">
+                <h3>Mis Resaltados y Notas</h3>
+                <p style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 12px;">Se guardan en el historial local y se vinculan a tu cuenta escolar al sincronizar.</p>
+                <div class="annotation-list" id="notes-list-container">
+                  <!-- Dynamic notes injected here -->
+                  <div class="annotation-item" style="border-left: 3px solid #fde047;">
+                    <div class="annotation-meta">
+                      <span>Juanita - Idea Principal</span>
+                      <span><i class="fa-solid fa-trash tooltip-close" onclick="this.parentElement.parentElement.parentElement.remove()"></i></span>
+                    </div>
+                    <p class="annotation-quote">"...Her body was preserved in ice for more than five hundred years..."</p>
+                    <p style="font-size: 0.8rem; font-weight: 500;">¡Increíble la conservación natural!</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Interactive Translation Helper Card -->
+              <div class="annotation-panel">
+                <h3>Mini-Glosario del Texto</h3>
+                <p style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 12px;">Haz clic en cualquier palabra resaltada en azul en la lectura para cargar la traducción rápida aquí.</p>
+                <div id="quick-glossary-content" style="background-color: var(--bg-app); border-radius: var(--radius-sm); padding: 12px; border: 1px solid var(--border-color);">
+                  <p style="font-size: 0.8rem; color: var(--text-muted); font-style: italic; text-align: center;">Ninguna palabra seleccionada</p>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+        </section>
+
+
+        <!-- ================= WRITING WORKSHOP TAB ================= -->
+        <section class="tab-content" id="tab-writing">
+          <div class="section-header">
+            <h2>Writing Workshop</h2>
+            <p>Habilidad Escrita: Redacta una carta de presentación para un turista. El borrador se guarda en tiempo real.</p>
+          </div>
+
+          <div class="module-layout">
+            
+            <!-- Left Pane: Writing Editor -->
+            <div class="main-module-pane">
+              
+              <div class="writing-editor-container">
+                <div class="editor-toolbar">
+                  <button class="editor-btn" title="Negrita" onclick="document.execCommand('bold')"><i class="fa-solid fa-bold"></i></button>
+                  <button class="editor-btn" title="Cursiva" onclick="document.execCommand('italic')"><i class="fa-solid fa-italic"></i></button>
+                  <button class="editor-btn" title="Subrayado" onclick="document.execCommand('underline')"><i class="fa-solid fa-underline"></i></button>
+                  <button class="editor-btn" title="Lista" onclick="document.execCommand('insertUnorderedList')"><i class="fa-solid fa-list-ul"></i></button>
+                  <div class="autosave-status" style="margin-left: auto;">
+                    <i class="fa-solid fa-floppy-disk" style="color: var(--success)"></i>
+                    <span id="writing-autosave-text">Guardado localmente</span>
+                  </div>
+                </div>
+                
+                <textarea class="writing-textarea" id="writing-editor" placeholder="Dear traveler, Welcome to Arequipa, the city where the history lies under the shade of massive volcanoes..."></textarea>
+              </div>
+
+              <div class="quiz-actions" style="margin-top: 12px;">
+                <button class="btn-primary" id="writing-save-btn">Forzar Guardado Manual</button>
+              </div>
+
+            </div>
+
+            <!-- Right Pane: Google Docs Offline Template Link -->
+            <div class="sidebar-module-pane">
+              
+              <div class="gworkspace-offline-card">
+                <div class="gworkspace-header gdocs">
+                  <div class="gworkspace-icon"><i class="fa-solid fa-file-word"></i></div>
+                  <div>
+                    <h4>Google Docs Offline</h4>
+                    <p style="font-size:0.75rem; color: var(--text-muted);">Formato Escolar Integrado</p>
+                  </div>
+                </div>
+                
+                <p style="font-size: 0.8rem; line-height: 1.5; color: var(--text-secondary);">
+                  El Aula de Innovación Pedagógica recomienda redactar utilizando la extensión de Google Docs Sin Conexión. Copia tu borrador estructurado para pegarlo directamente en tu plantilla de Google Drive.
+                </p>
+
+                <!-- Outline Display Box -->
+                <div style="background-color: var(--bg-app); border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 12px; font-size: 0.75rem;">
+                  <strong style="display: block; margin-bottom: 6px; color: var(--text-main);">Estructura del Ensayo Escolar:</strong>
+                  <ul style="padding-left: 16px; display: flex; flex-direction: column; gap: 4px; color: var(--text-secondary);">
+                    <li>1. Saludo formal al visitante.</li>
+                    <li>2. Descripción geográfica de Arequipa (Volcanes, Altitud).</li>
+                    <li>3. Lugares recomendados (Plaza de Armas, Santa Catalina).</li>
+                    <li>4. Despedida y firma del estudiante.</li>
+                  </ul>
+                </div>
+
+                <button class="export-outline-btn" id="writing-export-doc-btn">
+                  <i class="fa-solid fa-copy"></i> Copiar y Exportar para Google Docs
+                </button>
+              </div>
+
+            </div>
+
+          </div>
+        </section>
+
+
+        <!-- ================= TEACHER PANEL (AIP CLASS SYNC) ================= -->
+        <section class="tab-content" id="tab-teacher">
+          <div class="section-header">
+            <h2>Panel Docente AIP - Aula de Innovación Pedagógica</h2>
+            <p>Control y Monitoreo de 30 Estudiantes. Recopila actividades guardadas en caché local sin necesidad de internet.</p>
+          </div>
+
+          <div class="main-module-pane" style="margin-bottom: 32px;">
+            <h3>Estatus de Conectividad y Recepción de Avances</h3>
+            <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 20px;">
+              En situaciones donde no hay internet para sincronizar automáticamente con Google Classroom, el docente puede usar la red local (Intranet) o recolectar los JSON exportados por los estudiantes en memorias USB.
+            </p>
+
+            <div class="classroom-summary-row" style="margin-bottom: 24px;">
+              <div class="summary-metric-card">
+                <div class="summary-metric-icon blue"><i class="fa-solid fa-users"></i></div>
+                <div class="summary-metric-info">
+                  <h4>Matrícula AIP</h4>
+                  <span id="class-total">30 alumnos</span>
+                </div>
+              </div>
+              <div class="summary-metric-card">
+                <div class="summary-metric-icon green"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+                <div class="summary-metric-info">
+                  <h4>Sincronizados</h4>
+                  <span id="class-synced">18</span>
+                </div>
+              </div>
+              <div class="summary-metric-card">
+                <div class="summary-metric-icon orange"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                <div class="summary-metric-info">
+                  <h4>Pendientes en Red</h4>
+                  <span id="class-pending">12</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Import USB File Mock -->
+            <div style="background-color: var(--bg-app); border: 1px dashed var(--border-color); border-radius: var(--radius-sm); padding: 20px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+              <div>
+                <h4 style="font-size: 0.95rem; font-weight:600;"><i class="fa-solid fa-file-import" style="color: var(--primary);"></i> Recopilación de Avances por USB</h4>
+                <p style="font-size: 0.8rem; color: var(--text-muted);">Carga el archivo exportado por un alumno sin conexión para insertarlo en la base general.</p>
+              </div>
+              <div>
+                <input type="file" id="teacher-usb-file" style="display: none;" onchange="alert('Simulación: Archivo importado correctamente. Datos del estudiante cargados en el consolidado.')">
+                <button class="btn-secondary" onclick="document.getElementById('teacher-usb-file').click()"><i class="fa-solid fa-upload"></i> Subir JSON del Estudiante</button>
+              </div>
+            </div>
+
+            <div class="quiz-actions" style="margin-bottom: 16px;">
+              <button class="btn-primary" id="teacher-export-sheet-btn">
+                <i class="fa-solid fa-file-csv"></i> Descargar Consolidado para Google Sheets
+              </button>
+              <button class="btn-secondary" id="teacher-reset-class-btn">
+                <i class="fa-solid fa-rotate-left"></i> Simular Nuevas Respuestas
+              </button>
+            </div>
+            
+            <h3>Monitoreo en Tiempo Real (30 Estudiantes)</h3>
+            <div class="teacher-grid-30" id="teacher-students-grid">
+              <!-- 30 student nodes dynamically populated here -->
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Custom Clickable Tooltip Modal -->
+  <div class="tooltip-modal" id="word-tooltip-modal">
+    <div class="tooltip-header">
+      <span id="tooltip-word">Word</span>
+      <span class="tooltip-close" id="tooltip-close-btn">&times;</span>
+    </div>
+    <div class="tooltip-ipa" id="tooltip-ipa">/wɜːd/</div>
+    <hr style="margin: 8px 0; border: none; border-top: 1px solid var(--border-color);">
+    <p style="font-weight: 500; margin-bottom: 4px; color: var(--text-main);">Significado:</p>
+    <p id="tooltip-meaning" style="color: var(--text-secondary); margin-bottom: 8px;">Word definition.</p>
+    <p style="font-weight: 500; margin-bottom: 4px; color: var(--text-main);">Ejemplo:</p>
+    <p id="tooltip-example" style="font-style: italic; color: var(--text-secondary);">An example sentence.</p>
+  </div>
+
+  <!-- Core Javascript Scripts -->
+  <script src="app.js"></script>
+  <script src="quiz.js"></script>
+  <script src="simulation.js"></script>
+</body>
+</html>
